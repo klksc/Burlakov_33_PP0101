@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: library-backend
+  profiles:
+    default: dev
+
+server:
+  port: 8080
+  address: 0.0.0.0
+  forward-headers-strategy: framework
+
+library:
+  public:
+    base-url: ${LIBRARY_PUBLIC_BASE_URL:}
+  jwt:
+    secret: "change-me-in-production-use-256-bit-secret-key!!"
+    expiration-hours: 24
+  qr:
+    secret: "qr-hmac-secret-for-educational-project"
+  firebase:
+    credentials-json: ${FIREBASE_CREDENTIALS_JSON:}
+  notifications:
+    zone: Europe/Moscow
+    daily-hour: 9

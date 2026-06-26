@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_main"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.applibrary.ui.home.HomeFragment"
+        android:label="@string/home" />
+
+    <fragment
+        android:id="@+id/catalogFragment"
+        android:name="com.example.applibrary.ui.catalog.CatalogFragment"
+        android:label="@string/catalog" />
+
+    <fragment
+        android:id="@+id/loansFragment"
+        android:name="com.example.applibrary.ui.loans.LoansFragment"
+        android:label="@string/my_books" />
+
+    <fragment
+        android:id="@+id/eventsFragment"
+        android:name="com.example.applibrary.ui.events.EventsFragment"
+        android:label="@string/events" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.applibrary.ui.profile.ProfileFragment"
+        android:label="@string/profile">
+        <action
+            android:id="@+id/action_profile_to_edit_contacts"
+            app:destination="@id/editContactsFragment" />
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.applibrary.ui.settings.SettingsFragment"
+        android:label="@string/settings" />
+
+    <fragment
+        android:id="@+id/editContactsFragment"
+        android:name="com.example.applibrary.ui.profile.EditContactsFragment"
+        android:label="@string/edit_contacts" />
+</navigation>

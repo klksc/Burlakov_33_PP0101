@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: library-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: cloud
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:+UseContainerSupport -Xmx384m
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false
